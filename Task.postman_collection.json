@@ -1,0 +1,156 @@
+{
+	"info": {
+		"_postman_id": "888929c6-f436-46b4-9f2e-01667c9b5d31",
+		"name": "Task",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40877873",
+		"_collection_link": "https://www.postman.com/orbital-module-architect-58592943/task-nimap/collection/gxqm4c8/new-collection?action=share&source=collection_link&creator=40877873"
+	},
+	"item": [
+		{
+			"name": "Yash",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "{{pass}}",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{mobile}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n        {\r\n            \"StatusId\": 1,\r\n            \"Status\": \"Hot\",\r\n            \"DisplayText\": \"Hot\",\r\n            \"IsActionPoint\": false\r\n        },\r\n        {\r\n            \"StatusId\": 2,\r\n            \"Status\": \"Warm\",\r\n            \"DisplayText\": \"Warm\",\r\n            \"IsActionPoint\": false\r\n        },\r\n        {\r\n            \"StatusId\": 3,\r\n            \"Status\": \"Cold\",\r\n            \"DisplayText\": \"Cold\",\r\n            \"IsActionPoint\": false\r\n        },\r\n        {\r\n            \"StatusId\": 4,\r\n            \"Status\": \"Success\",\r\n            \"DisplayText\": \"Success\",\r\n            \"IsActionPoint\": false\r\n        },\r\n        {\r\n            \"StatusId\": 5,\r\n            \"Status\": \"Not Interested\",\r\n            \"DisplayText\": \"Not Interested\",\r\n            \"IsActionPoint\": false\r\n        },\r\n        {\r\n            \"StatusId\": 6,\r\n            \"Status\": \"Other\",\r\n            \"DisplayText\": \"Other\",\r\n            \"IsActionPoint\": false\r\n        }\r\n    ]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/CRM/LeadStatus",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"CRM",
+						"LeadStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();\r",
+							"pm.environment.set(\"authToken\", jsonData.referralToken);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    {\"username\": \"{{mobile}}\", \"password\": \"{{pass}}\"}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/account/authenticate",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"account",
+						"authenticate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "{{pass}}",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "{{mobile}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"Address\": \"\",\r\n  \"BackView\": \"\",\r\n  \"CityId\": \"0\",\r\n  \"ContactNo\": \"\",\r\n  \"CountryId\": 0,\r\n  \"CustomFieldValues\": [],\r\n  \"Email\": \"\",\r\n  \"FrontView\": \"\",\r\n  \"IsVisibleToAll\": false,\r\n  \"Latitude\": 0,\r\n  \"LeadContacts\": [],\r\n  \"LeadId\": 0,\r\n  \"LeadName\": \"606\",\r\n  \"LeadSourceId\": 0,\r\n  \"LeadStageId\": 0,\r\n  \"LeadTypeId\": 0,\r\n  \"LocalityId\": 0,\r\n  \"Longitude\": 0,\r\n  \"MobileNo\": \"\",\r\n  \"OtherInfo\": \"\",\r\n  \"ParentLeadId\": 0,\r\n  \"PersonDesignation\": \"\",\r\n  \"PersonName\": \"\",\r\n  \"PinCode\": \"\",\r\n  \"RefNo\": \"\",\r\n  \"ReferredBy\": 0,\r\n  \"StateId\": 0,\r\n  \"TerritoryId\": 0,\r\n  \"Website\": \"\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/CRM/AddLead",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"CRM",
+						"AddLead"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
